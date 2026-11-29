@@ -6,8 +6,10 @@ import Button from '~/components/Button';
 import ColorField from '~/components/ColorField';
 import NumberField from '~/components/NumberField';
 import SegmentedControl from '~/components/SegmentedControl';
+import TextField from '~/components/TextField';
 import { RichText, useTranslator } from '~/components/TranslationProvider';
 import type { MessageKey } from '~/lib/i18n/translator';
+import { MAX_NAME_LENGTH } from '~/lib/wall/document';
 import { FRAME_COLORS, SHAPE_OPTIONS } from '~/lib/wall/presets';
 import type { FrameType, WallType } from '~/lib/wall/types';
 import type { WallStoreType } from '~/components/GalleryWall/hooks/useWallStore';
@@ -79,6 +81,17 @@ export default function FrameInspector({ frame, wall, store }: FrameInspectorPro
           ✕
         </Button>
       </div>
+
+      <TextField
+        label={t('components.inspector.name')}
+        placeholder={t('components.inspector.nameplaceholder')}
+        value={frame.name ?? ''}
+        maxLength={MAX_NAME_LENGTH}
+        onChange={(name) => run(store.updateFrame(frame.id, { name }, `name:${frame.id}`))}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') event.currentTarget.blur();
+        }}
+      />
 
       <SegmentedControl
         label={t('components.addframe.shape')}

@@ -45,6 +45,8 @@
   "components.addframe.submit": "Agregar cuadro",
   "components.inspector.title": "Cuadro seleccionado",
   "components.inspector.close": "Cerrar",
+  "components.inspector.name": "Nombre",
+  "components.inspector.nameplaceholder": "Opcional, ej.: Póster del salón",
   "components.inspector.left": "Desde el borde izquierdo",
   "components.inspector.top": "Desde arriba",
   "components.inspector.center": "Centro a {left} del borde izquierdo y a {bottom} de la base de la pared.",

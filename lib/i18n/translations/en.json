@@ -45,6 +45,8 @@
   "components.addframe.submit": "Add frame",
   "components.inspector.title": "Selected frame",
   "components.inspector.close": "Close",
+  "components.inspector.name": "Name",
+  "components.inspector.nameplaceholder": "Optional, e.g. Living room poster",
   "components.inspector.left": "From the left edge",
   "components.inspector.top": "From the top",
   "components.inspector.center": "Center at {left} from the left edge and {bottom} from the bottom of the wall.",
