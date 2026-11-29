@@ -37,7 +37,9 @@ export default function Toolbar(props: ToolbarProps) {
 
   return (
     <header className={styles.toolbar}>
-      <span className={styles.brand}>Gallery Wall</span>
+      <span className={styles.brand}>
+        Gallery <em>Wall</em>
+      </span>
 
       <div className={styles.group}>
         <Button
@@ -70,7 +72,13 @@ export default function Toolbar(props: ToolbarProps) {
         >
           −
         </Button>
-        <Button variant="ghost" size="small" title={t('components.toolbar.zoomfit')} onClick={() => onZoom(1)}>
+        <Button
+          variant="ghost"
+          size="small"
+          className={styles.zoom}
+          title={t('components.toolbar.zoomfit')}
+          onClick={() => onZoom(1)}
+        >
           {Math.round(zoom * 100)}%
         </Button>
         <Button

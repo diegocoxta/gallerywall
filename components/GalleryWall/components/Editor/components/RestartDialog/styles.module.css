@@ -1,7 +1,13 @@
 .text {
+  line-height: 1.55;
   color: var(--color-muted);
 
   strong {
+    font-weight: 600;
+    color: var(--color-danger);
+  }
+
+  em {
     color: var(--color-text);
   }
 }

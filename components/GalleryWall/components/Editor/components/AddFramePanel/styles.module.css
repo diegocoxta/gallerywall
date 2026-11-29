@@ -1,43 +1,58 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .title {
-  font-size: 15px;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 .row {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .sizes {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: -4px;
+  margin-top: -6px;
 }
 
 .size {
-  height: 26px;
+  height: 24px;
   padding: 0 8px;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--color-muted);
   cursor: pointer;
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+  transition:
+    color 120ms,
+    border-color 120ms;
 
   &:hover {
     color: var(--color-text);
-    border-color: color-mix(in srgb, var(--color-text) 30%, transparent);
+    border-color: color-mix(in srgb, var(--color-text) 55%, transparent);
+    border-style: solid;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
   }
 }
 
 .error {
+  padding-left: 10px;
   font-size: 13px;
   color: var(--color-danger);
+  border-left: 2px solid var(--color-danger);
 }
