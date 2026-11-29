@@ -1,0 +1,60 @@
+.tooltip {
+  --shift: -50%;
+
+  position: relative;
+  display: inline-flex;
+
+  &[data-align='end'] {
+    --shift: 0;
+  }
+}
+
+.bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--color-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 60%);
+  opacity: 0;
+  transition:
+    opacity 120ms,
+    translate 120ms,
+    visibility 120ms;
+  translate: var(--shift) -2px;
+
+  .tooltip[data-align='end'] & {
+    right: 0;
+    left: auto;
+  }
+
+  /* Touch devices keep :hover after a tap, which would leave the bubble stuck open. */
+  @media (hover: hover) {
+    .tooltip:hover & {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 300ms;
+      translate: var(--shift) 0;
+    }
+  }
+
+  .tooltip:has(:focus-visible) & {
+    visibility: visible;
+    opacity: 1;
+    translate: var(--shift) 0;
+  }
+}
