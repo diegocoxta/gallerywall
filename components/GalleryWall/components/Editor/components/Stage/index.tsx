@@ -26,6 +26,7 @@ type DragType = {
 };
 
 const STAGE_PADDING = 48;
+const CAPTION_HEIGHT = 32;
 const SNAP_THRESHOLD_PX = 8;
 
 function FrameShape({ frame, className }: { frame: FrameType; className?: string }) {
@@ -43,7 +44,7 @@ function FrameShape({ frame, className }: { frame: FrameType; className?: string
   return <rect className={className} x={frame.x} y={frame.y} width={frame.width} height={frame.height} />;
 }
 
-function Measure({ measure, fontSize }: { measure: MeasureType; fontSize: number }) {
+function Measure({ measure, fontSize, halo }: { measure: MeasureType; fontSize: number; halo: string }) {
   const t = useTranslator();
   const horizontal = measure.direction === 'left' || measure.direction === 'right';
   const tick = fontSize * 0.45;
@@ -64,7 +65,8 @@ function Measure({ measure, fontSize }: { measure: MeasureType; fontSize: number
         x={midX}
         y={midY}
         fontSize={fontSize}
-        strokeWidth={fontSize * 0.3}
+        stroke={halo}
+        strokeWidth={fontSize * 0.5}
         dominantBaseline="central"
         textAnchor="middle"
       >
@@ -90,7 +92,10 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
     if (!viewport) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      const scale = Math.min((width - STAGE_PADDING) / wall.width, (height - STAGE_PADDING) / wall.height);
+      const scale = Math.min(
+        (width - STAGE_PADDING) / wall.width,
+        (height - STAGE_PADDING - CAPTION_HEIGHT) / wall.height
+      );
       setFitScale(Math.max(scale, 0.05));
     });
     observer.observe(viewport);
@@ -228,7 +233,7 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
 
           {selected && <FrameShape frame={selected} className={styles.selection} />}
           {measures.map((measure) => (
-            <Measure key={measure.direction} measure={measure} fontSize={labelSize} />
+            <Measure key={measure.direction} measure={measure} fontSize={labelSize} halo={wall.color} />
           ))}
         </svg>
         <p className={styles.caption}>

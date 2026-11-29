@@ -4,13 +4,21 @@
   min-width: 0;
   min-height: 0;
   overflow: auto;
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 7%, transparent),
+      transparent 75%
+    ),
+    radial-gradient(circle, var(--color-border) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--color-background);
 }
 
 .canvas {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  gap: 8px;
+  gap: 14px;
   align-items: center;
   padding: 24px;
   margin: auto;
@@ -21,12 +29,14 @@
   touch-action: none;
   user-select: none;
   box-shadow:
-    0 0 0 1px rgb(0 0 0 / 8%),
-    0 12px 32px rgb(0 0 0 / 10%);
+    0 0 0 1px rgb(0 0 0 / 40%),
+    var(--shadow-deep);
 }
 
 .caption {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
   color: var(--color-muted);
 }
 
@@ -59,6 +69,7 @@
 }
 
 .label {
+  font-family: var(--font-mono);
   font-weight: 500;
   pointer-events: none;
 }
@@ -66,7 +77,7 @@
 .selection {
   pointer-events: none;
   fill: none;
-  stroke: var(--color-accent);
+  stroke: var(--color-guide);
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
@@ -74,7 +85,7 @@
 .guide {
   pointer-events: none;
   stroke: var(--color-guide);
-  stroke-dasharray: 4 3;
+  stroke-dasharray: 6 4;
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
@@ -89,10 +100,10 @@
   }
 
   text {
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-weight: 500;
     fill: var(--color-guide);
     paint-order: stroke;
-    stroke: #fff;
     stroke-linejoin: round;
   }
 }
