@@ -1,26 +1,15 @@
-import { screensSizes, splashResponse } from '~/lib/appImage';
+import { splashScreens } from '~/lib/splashScreens';
 
-const SIZES = new Set(
-  screensSizes.flatMap(({ logicalWidth, logicalHeight, pixelRatio }) => {
-    const width = logicalWidth * pixelRatio;
-    const height = logicalHeight * pixelRatio;
-    return [`${width}x${height}`, `${height}x${width}`];
-  })
-);
-
-export function generateStaticParams() {
-  return [...SIZES].map((size) => {
-    const [width, height] = size.split('x');
-    return { width, height };
-  });
-}
-
+// Development only: `yarn splash` saves these into public/splash, which is what production serves. Rendering 46
+// large images is too slow for a single Vercel build worker, and they rarely change.
 export async function GET(_: Request, { params }: RouteContext<'/api/splashscreen/[width]/[height]'>) {
   const { width, height } = await params;
+  const known = splashScreens.some((screen) => `${screen.width}x${screen.height}` === `${width}x${height}`);
 
-  if (!SIZES.has(`${width}x${height}`)) {
+  if (process.env.NODE_ENV === 'production' || !known) {
     return new Response('Not found', { status: 404 });
   }
 
+  const { splashResponse } = await import('~/lib/appImage');
   return splashResponse(Number(width), Number(height));
 }

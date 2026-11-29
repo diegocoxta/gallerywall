@@ -6,47 +6,6 @@ import type { CSSProperties } from 'react';
 
 import en from '~/lib/i18n/translations/en.json';
 
-export type ScreenSizesType = {
-  logicalWidth: number;
-  logicalHeight: number;
-  pixelRatio: number;
-  name?: string;
-};
-
-export const screensSizes: ScreenSizesType[] = [
-  // --- iPhones ---
-  { logicalWidth: 626, logicalHeight: 890, pixelRatio: 3, name: 'iPhone Duo (unfolded)' },
-  { logicalWidth: 466, logicalHeight: 678, pixelRatio: 3, name: 'iPhone Duo (folded)' },
-  { logicalWidth: 440, logicalHeight: 956, pixelRatio: 3, name: 'iPhone 18 Pro Max / 17 Pro Max / 16 Pro Max' },
-  { logicalWidth: 420, logicalHeight: 912, pixelRatio: 3, name: 'iPhone Air' },
-  { logicalWidth: 402, logicalHeight: 874, pixelRatio: 3, name: 'iPhone 18 Pro / 17 Pro / 17 / 16 Pro' },
-  { logicalWidth: 430, logicalHeight: 932, pixelRatio: 3, name: 'iPhone 15 Pro Max / 14 Pro Max' },
-  { logicalWidth: 393, logicalHeight: 852, pixelRatio: 3, name: 'iPhone 15 Pro / 15 / 14 Pro' },
-  { logicalWidth: 428, logicalHeight: 926, pixelRatio: 3, name: 'iPhone 14 Plus / 13 Pro Max / 12 Pro Max' },
-  { logicalWidth: 390, logicalHeight: 844, pixelRatio: 3, name: 'iPhone 14 / 13 Pro / 13 / 12 Pro / 12' },
-  { logicalWidth: 375, logicalHeight: 812, pixelRatio: 3, name: 'iPhone 13 mini / 12 mini / 11 Pro / XS / X' },
-  { logicalWidth: 414, logicalHeight: 896, pixelRatio: 3, name: 'iPhone 11 Pro Max / XS Max' },
-  { logicalWidth: 414, logicalHeight: 896, pixelRatio: 2, name: 'iPhone 11 / XR' },
-  { logicalWidth: 414, logicalHeight: 736, pixelRatio: 3, name: 'iPhone 8 Plus / 7 Plus / 6s Plus' },
-  { logicalWidth: 375, logicalHeight: 667, pixelRatio: 2, name: 'iPhone SE / 8 / 7 / 6s' },
-
-  // --- iPads ---
-  { logicalWidth: 1032, logicalHeight: 1376, pixelRatio: 2, name: 'iPad Pro 13" (M4/M5)' },
-  { logicalWidth: 834, logicalHeight: 1210, pixelRatio: 2, name: 'iPad Pro 11" (M4/M5)' },
-  { logicalWidth: 1024, logicalHeight: 1366, pixelRatio: 2, name: 'iPad Pro 12.9" / iPad Air 13"' },
-  { logicalWidth: 834, logicalHeight: 1194, pixelRatio: 2, name: 'iPad Pro 11" (2018-2022)' },
-  {
-    logicalWidth: 820,
-    logicalHeight: 1180,
-    pixelRatio: 2,
-    name: 'iPad (11th gen / A16) / iPad Air 11" / iPad (10th gen)',
-  },
-  { logicalWidth: 810, logicalHeight: 1080, pixelRatio: 2, name: 'iPad (9th / 8th gen, 10.2")' },
-  { logicalWidth: 834, logicalHeight: 1112, pixelRatio: 2, name: 'iPad Pro 10.5" / iPad Air / iPad' },
-  { logicalWidth: 744, logicalHeight: 1133, pixelRatio: 2, name: 'iPad mini (6th/7th gen)' },
-  { logicalWidth: 768, logicalHeight: 1024, pixelRatio: 2, name: 'iPad mini / iPad Air 2 / iPad' },
-];
-
 export const SITE_URL = 'https://gallerywall.diegocoxta.com';
 export const SITE_NAME = 'Gallery Wall';
 export const SITE_TITLE = en['config.title'];

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google';
 
-import { COLORS, screensSizes, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '~/lib/appImage';
+import { COLORS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '~/lib/appImage';
+import { splashScreens } from '~/lib/splashScreens';
 
 import './globals.css';
 
@@ -65,16 +66,7 @@ export const metadata: Metadata = {
     capable: true,
     title: SITE_NAME,
     statusBarStyle: 'black-translucent',
-    startupImage: screensSizes.flatMap(({ logicalWidth, logicalHeight, pixelRatio }) => {
-      const width = logicalWidth * pixelRatio;
-      const height = logicalHeight * pixelRatio;
-      const device = `(device-width: ${logicalWidth}px) and (device-height: ${logicalHeight}px) and (-webkit-device-pixel-ratio: ${pixelRatio})`;
-
-      return [
-        { url: `/api/splashscreen/${width}/${height}`, media: `${device} and (orientation: portrait)` },
-        { url: `/api/splashscreen/${height}/${width}`, media: `${device} and (orientation: landscape)` },
-      ];
-    }),
+    startupImage: splashScreens.map(({ path, media }) => ({ url: path, media })),
   },
 };
 
