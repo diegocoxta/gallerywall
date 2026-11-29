@@ -1,3 +1,5 @@
+import { useTranslator } from '~/components/TranslationProvider';
+
 import styles from './styles.module.css';
 
 type ColorFieldProps = {
@@ -8,6 +10,7 @@ type ColorFieldProps = {
 };
 
 export default function ColorField({ label, value, onChange, presets }: ColorFieldProps) {
+  const t = useTranslator();
   const current = value.toLowerCase();
 
   return (
@@ -26,13 +29,13 @@ export default function ColorField({ label, value, onChange, presets }: ColorFie
             onClick={() => onChange(preset.value)}
           />
         ))}
-        <label className={styles.custom} title="Outra cor">
+        <label className={styles.custom} title={t('components.colorfield.custom')}>
           <input
             type="color"
             className={styles.picker}
             value={value}
             onChange={(event) => onChange(event.target.value)}
-            aria-label="Escolher outra cor"
+            aria-label={t('components.colorfield.picker')}
           />
           <span className={styles.hex}>{current}</span>
         </label>
