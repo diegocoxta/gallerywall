@@ -46,7 +46,11 @@ lives in `localStorage` and moves between browsers through an exported JSON.
 - TypeScript everywhere. `~/*` import alias = repo root (see `tsconfig.json`).
 - CSS Modules, co-located per component folder (`components/X/index.tsx` +
   `styles.module.css`). No global CSS beyond `app/globals.css`.
-- UI copy is Brazilian Portuguese.
+- UI copy lives in [`lib/i18n/translations/`](lib/i18n/translations/) (`pt`, `en`, `es`), never inline.
+  Keys are typed from `pt.json`; the build fails if `en`/`es` miss one. Read strings with
+  `useTranslator()` (`t(key, params)`, `t.cm(value)`), and `<RichText>` for markup inside a string.
+  `lib/` returns message keys (e.g. errors), translated where rendered. The locale is detected client-side
+  (stored choice → `navigator.languages` → `en`) and only stored when the user picks one in the switcher.
 - Match the style of surrounding code; keep diffs minimal.
 - Don't add dependencies without a clear need.
 - **Git commits:** [Conventional Commits](https://www.conventionalcommits.org/)
