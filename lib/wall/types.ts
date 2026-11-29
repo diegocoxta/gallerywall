@@ -8,6 +8,7 @@ export type FrameType = BoxType & {
   id: string;
   shape: ShapeType;
   color: string;
+  name?: string;
 };
 
 export type FrameSpecType = Pick<FrameType, 'shape' | 'width' | 'height' | 'color'>;

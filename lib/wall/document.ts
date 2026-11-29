@@ -6,6 +6,7 @@ import type { FrameType, ShapeType, WallDocumentType, WallType } from './types';
 
 const STORAGE_KEY = 'gallerywall:document';
 const MAX_SIZE = 10000;
+export const MAX_NAME_LENGTH = 60;
 
 export const DEFAULT_WALL_COLOR = '#ffffff';
 
@@ -58,12 +59,14 @@ export function parseDocument(input: unknown): ParseResultType {
       !isCoordinate(frame.y) ||
       !isSize(frame.width) ||
       !isSize(frame.height) ||
-      !isHexColor(frame.color)
+      !isHexColor(frame.color) ||
+      (frame.name !== undefined && typeof frame.name !== 'string')
     ) {
       return { ok: false, error: 'errors.import.frame', params: { index: index + 1 } };
     }
     if (ids.has(frame.id)) return { ok: false, error: 'errors.import.duplicateid' };
     ids.add(frame.id);
+    const name = frame.name?.trim().slice(0, MAX_NAME_LENGTH);
     frames.push({
       id: frame.id,
       shape: frame.shape,
@@ -72,6 +75,7 @@ export function parseDocument(input: unknown): ParseResultType {
       width: frame.width,
       height: frame.height,
       color: frame.color,
+      ...(name ? { name } : {}),
     });
   }
 
