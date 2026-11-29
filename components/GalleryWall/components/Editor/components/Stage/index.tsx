@@ -28,6 +28,7 @@ type DragType = {
 const STAGE_PADDING = 48;
 const CAPTION_HEIGHT = 32;
 const SNAP_THRESHOLD_PX = 8;
+const LABEL_CHAR_PX = 6.6;
 
 function FrameShape({ frame, className }: { frame: FrameType; className?: string }) {
   if (frame.shape === 'ellipse') {
@@ -42,6 +43,12 @@ function FrameShape({ frame, className }: { frame: FrameType; className?: string
     );
   }
   return <rect className={className} x={frame.x} y={frame.y} width={frame.width} height={frame.height} />;
+}
+
+// SVG text never wraps or clips, so long names are cut to roughly what fits the frame's width.
+function fitText(text: string, widthPx: number) {
+  const maxChars = Math.floor((widthPx - 12) / LABEL_CHAR_PX);
+  return text.length <= maxChars ? text : `${text.slice(0, Math.max(1, maxChars - 1)).trimEnd()}…`;
 }
 
 function Measure({ measure, fontSize, halo }: { measure: MeasureType; fontSize: number; halo: string }) {
@@ -189,6 +196,8 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
 
           {frames.map((frame) => {
             const showLabel = frame.width * pxPerCm > 56 && frame.height * pxPerCm > 28;
+            const name = frame.name?.trim();
+            const shownName = name && frame.height * pxPerCm > 44 ? fitText(name, frame.width * pxPerCm) : null;
             return (
               <g
                 key={frame.id}
@@ -196,7 +205,11 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
                 data-dragging={draggingId === frame.id || undefined}
                 tabIndex={0}
                 role="button"
-                aria-label={t('components.stage.frame', { width: t.cm(frame.width), height: t.cm(frame.height) })}
+                aria-label={
+                  name
+                    ? t('components.stage.framenamed', { name, width: t.cm(frame.width), height: t.cm(frame.height) })
+                    : t('components.stage.frame', { width: t.cm(frame.width), height: t.cm(frame.height) })
+                }
                 aria-pressed={selected?.id === frame.id}
                 onFocus={() => store.select(frame.id)}
                 onPointerDown={(event) => handlePointerDown(event, frame)}
@@ -217,7 +230,14 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
                     dominantBaseline="central"
                     textAnchor="middle"
                   >
-                    {Math.round(frame.width * 10) / 10} × {Math.round(frame.height * 10) / 10}
+                    {shownName && (
+                      <tspan className={styles.name} x={frame.x + frame.width / 2} dy={-labelSize * 0.7}>
+                        {shownName}
+                      </tspan>
+                    )}
+                    <tspan x={frame.x + frame.width / 2} dy={shownName ? labelSize * 1.4 : 0}>
+                      {Math.round(frame.width * 10) / 10} × {Math.round(frame.height * 10) / 10}
+                    </tspan>
                   </text>
                 )}
               </g>

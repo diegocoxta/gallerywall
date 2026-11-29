@@ -65,6 +65,7 @@
   "components.wallsettings.submit": "Guardar",
   "components.stage.wall": "Pared de {width} por {height} con {count} cuadros",
   "components.stage.frame": "Cuadro de {width} por {height}",
+  "components.stage.framenamed": "{name}, cuadro de {width} por {height}",
   "presets.shape.rect": "Rectángulo",
   "presets.shape.ellipse": "Círculo / óvalo",
   "presets.color.white": "Blanco",

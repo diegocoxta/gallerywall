@@ -65,6 +65,7 @@
   "components.wallsettings.submit": "Save",
   "components.stage.wall": "{width} by {height} wall with {count} frames",
   "components.stage.frame": "{width} by {height} frame",
+  "components.stage.framenamed": "{name}, {width} by {height} frame",
   "presets.shape.rect": "Rectangle",
   "presets.shape.ellipse": "Circle / oval",
   "presets.color.white": "White",
