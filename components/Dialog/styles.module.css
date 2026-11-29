@@ -1,26 +1,30 @@
 .dialog {
-  width: min(440px, calc(100vw - 32px));
+  width: min(460px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   padding: 0;
   color: var(--color-text);
   background: var(--color-surface);
-  border: 0;
-  border-radius: 14px;
-  box-shadow: 0 24px 64px rgb(0 0 0 / 25%);
+  border: 1px solid var(--color-border-strong);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-deep);
 
   &::backdrop {
-    background: rgb(20 18 15 / 45%);
+    background: rgb(8 7 6 / 72%);
   }
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
+  gap: 18px;
+  padding: 26px 28px 28px;
 }
 
 .title {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
