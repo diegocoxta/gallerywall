@@ -1,20 +1,22 @@
 # Gallery Wall
 
-Monte e teste a composição de quadros na parede, em escala, antes de furar.
+Plan and test a gallery wall to scale, before drilling any holes.
 
-- Defina a parede (largura, altura, cor e espaçamento mínimo opcional entre quadros).
-- Adicione quadros retangulares ou circulares/ovais com largura, altura e cor.
-- Arraste os quadros: eles nunca se sobrepõem nem saem da parede. Imã de alinhamento, grade de 1 cm e
-  medidas até os vizinhos ajudam no posicionamento.
-- Tudo fica salvo no navegador. **Exportar** baixa um JSON para restaurar depois via **Importar**;
-  **Baixar** gera um PNG da composição.
+Live at [gallerywall.diegocoxta.com](https://gallerywall.diegocoxta.com).
 
-- Interface em português, inglês e espanhol: o idioma do navegador é detectado e pode ser trocado no seletor.
+- Set up the wall (width, height, color and an optional minimum gap between frames).
+- Add rectangular or circular/oval frames with a width, height and color.
+- Drag the frames around: they never overlap or leave the wall. Alignment snapping, a 1 cm grid and
+  distances to the neighbors help with positioning.
+- Everything is saved in the browser. **Export** downloads a JSON to restore later with **Import**;
+  **Download** saves a PNG of the layout.
+- Interface in Portuguese, English and Spanish: the browser language is detected and can be changed in
+  the switcher.
 
-Atalhos: setas movem 1 cm (Shift: 10 cm), ⌘/Ctrl+Z desfaz, ⇧⌘Z / Ctrl+Y refaz, ⌘/Ctrl+D duplica,
-Delete exclui, Esc tira a seleção.
+Shortcuts: arrow keys move 1 cm (Shift: 10 cm), ⌘/Ctrl+Z undoes, ⇧⌘Z / Ctrl+Y redoes, ⌘/Ctrl+D
+duplicates, Delete removes, Esc clears the selection.
 
-## Desenvolvimento
+## Development
 
 ```bash
 nvm use
@@ -22,4 +24,4 @@ yarn install
 yarn dev
 ```
 
-Antes de enviar: `yarn lint` e `yarn build`.
+Before pushing: `yarn lint` and `yarn build`.
