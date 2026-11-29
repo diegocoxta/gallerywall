@@ -106,13 +106,13 @@ export default function Editor({ store, document }: EditorProps) {
         <Stage store={store} document={document} zoom={zoom} preferences={preferences} />
 
         <aside className={styles.sidebar}>
-          <AddFramePanel onAdd={store.addFrame} />
-          <hr className={styles.divider} />
           {selected ? (
             <FrameInspector key={selected.id} frame={selected} wall={document.wall} store={store} />
           ) : (
             <p className={styles.tip}>{t('components.editor.tip')}</p>
           )}
+          <hr className={styles.divider} />
+          <AddFramePanel onAdd={store.addFrame} />
           <hr className={styles.divider} />
           <ViewPanel
             wall={document.wall}
