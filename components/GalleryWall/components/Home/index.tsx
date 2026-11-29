@@ -39,52 +39,60 @@ export default function Home({ onCreate, onImport }: HomeProps) {
 
   return (
     <main className={styles.home}>
-      <div className={styles.card}>
-        <div className={styles.header}>
-          <div className={styles.preview} aria-hidden="true">
-            <span className={styles.tile} />
-            <span className={styles.tile} />
-            <span className={styles.tile} />
-            <span className={styles.tile} />
+      <div className={styles.layout}>
+        <div className={styles.intro}>
+          <div className={styles.language}>
+            <LanguageSwitcher />
           </div>
-          <LanguageSwitcher />
+          <h1 className={styles.title}>
+            Gallery <em>Wall</em>
+          </h1>
+          <p className={styles.subtitle}>{t('components.home.subtitle')}</p>
+
+          {creating ? (
+            <WallForm
+              submitLabel={t('components.home.create')}
+              onCancel={() => setCreating(false)}
+              onSubmit={(wall) => {
+                onCreate(wall);
+                return null;
+              }}
+            />
+          ) : (
+            <div className={styles.actions}>
+              <Button variant="primary" onClick={() => setCreating(true)}>
+                {t('components.home.new')}
+              </Button>
+              <Button onClick={() => inputRef.current?.click()}>{t('components.home.import')}</Button>
+            </div>
+          )}
+
+          {error && !creating && (
+            <p className={styles.error} role="alert">
+              {t(error.key, error.params)}
+            </p>
+          )}
+
+          <input
+            ref={inputRef}
+            type="file"
+            accept="application/json,.json"
+            className="srOnly"
+            tabIndex={-1}
+            onChange={handleFile}
+          />
         </div>
 
-        <h1 className={styles.title}>Gallery Wall</h1>
-        <p className={styles.subtitle}>{t('components.home.subtitle')}</p>
-
-        {creating ? (
-          <WallForm
-            submitLabel={t('components.home.create')}
-            onCancel={() => setCreating(false)}
-            onSubmit={(wall) => {
-              onCreate(wall);
-              return null;
-            }}
-          />
-        ) : (
-          <div className={styles.actions}>
-            <Button variant="primary" onClick={() => setCreating(true)}>
-              {t('components.home.new')}
-            </Button>
-            <Button onClick={() => inputRef.current?.click()}>{t('components.home.import')}</Button>
+        <figure className={styles.composition} aria-hidden="true">
+          <div className={styles.preview}>
+            <span className={styles.tile} />
+            <span className={styles.tile} />
+            <span className={styles.tile} />
+            <span className={styles.tile} />
+            <span className={styles.tile} />
           </div>
-        )}
-
-        {error && !creating && (
-          <p className={styles.error} role="alert">
-            {t(error.key, error.params)}
-          </p>
-        )}
-
-        <input
-          ref={inputRef}
-          type="file"
-          accept="application/json,.json"
-          className="srOnly"
-          tabIndex={-1}
-          onChange={handleFile}
-        />
+          <span className={styles.dimension}>120 cm</span>
+        </figure>
       </div>
     </main>
   );
