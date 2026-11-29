@@ -1,16 +1,18 @@
 .button {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  padding: 0 14px;
+  padding: 0 16px;
   font-weight: 500;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius);
   transition:
+    color 120ms,
     background-color 120ms,
     border-color 120ms,
     opacity 120ms;
@@ -22,12 +24,12 @@
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.4;
+    opacity: 0.35;
   }
 
   &.small {
     min-height: 30px;
-    padding: 0 10px;
+    padding: 0 11px;
     font-size: 13px;
   }
 
@@ -36,38 +38,59 @@
     background: var(--color-accent);
 
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--color-accent) 88%, black);
+      background: color-mix(in srgb, var(--color-accent) 85%, white);
     }
   }
 
   &.secondary {
-    background: var(--color-surface);
-    border-color: var(--color-border);
+    background: transparent;
+    border-color: var(--color-border-strong);
 
     &:hover:not(:disabled) {
-      border-color: color-mix(in srgb, var(--color-text) 30%, transparent);
+      border-color: color-mix(in srgb, var(--color-text) 55%, transparent);
     }
   }
 
   &.ghost {
+    color: var(--color-muted);
     background: transparent;
 
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--color-text) 7%, transparent);
+      color: var(--color-text);
+      background: color-mix(in srgb, var(--color-text) 6%, transparent);
+    }
+
+    /* Toggles get a status light instead of a tinted background. */
+    &[aria-pressed]::before {
+      width: 6px;
+      height: 6px;
+      content: '';
+      background: color-mix(in srgb, var(--color-text) 22%, transparent);
+      border-radius: 50%;
+      transition:
+        background-color 120ms,
+        box-shadow 120ms;
     }
 
     &[aria-pressed='true'] {
-      color: var(--color-accent);
-      background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+      color: var(--color-text);
+
+      &::before {
+        background: var(--color-accent);
+        box-shadow: 0 0 8px var(--color-accent);
+      }
     }
   }
 
   &.danger {
-    color: #fff;
-    background: var(--color-danger);
+    color: var(--color-danger);
+    background: transparent;
+    border-color: color-mix(in srgb, var(--color-danger) 55%, transparent);
 
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--color-danger) 88%, black);
+      color: var(--color-accent-text);
+      background: var(--color-danger);
+      border-color: var(--color-danger);
     }
   }
 }
