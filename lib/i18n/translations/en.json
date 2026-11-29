@@ -1,4 +1,6 @@
 {
+  "config.title": "Gallery Wall: plan your picture wall to scale",
+  "config.description": "Plan your gallery wall to scale before drilling. Drag frames into place, snap them into alignment, check the gaps and export the layout. Free, no sign-up.",
   "components.languageswitcher.label": "Language",
   "components.home.subtitle": "Lay out the frames on your wall to scale, before drilling any holes. Everything is saved in this browser.",
   "components.home.create": "Create wall",
