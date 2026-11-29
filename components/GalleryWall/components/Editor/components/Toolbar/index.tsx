@@ -1,8 +1,7 @@
 import Button from '~/components/Button';
 import LanguageSwitcher from '~/components/LanguageSwitcher';
+import Tooltip from '~/components/Tooltip';
 import { useTranslator } from '~/components/TranslationProvider';
-import type { MessageKey } from '~/lib/i18n/translator';
-import type { PreferencesType } from '~/components/GalleryWall/hooks/usePreferences';
 
 import styles from './styles.module.css';
 
@@ -10,12 +9,9 @@ type ToolbarProps = {
   canUndo: boolean;
   canRedo: boolean;
   zoom: number;
-  preferences: PreferencesType;
   onUndo: () => void;
   onRedo: () => void;
   onZoom: (zoom: number) => void;
-  onToggle: (key: keyof PreferencesType) => void;
-  onWallSettings: () => void;
   onExport: () => void;
   onDownloadImage: () => void;
   onRestart: () => void;
@@ -24,12 +20,6 @@ type ToolbarProps = {
 const ZOOM_STEP = 1.25;
 export const MIN_ZOOM = 0.25;
 export const MAX_ZOOM = 4;
-
-const TOGGLES: Array<{ key: keyof PreferencesType; label: MessageKey; title: MessageKey }> = [
-  { key: 'align', label: 'components.toolbar.align', title: 'components.toolbar.aligntitle' },
-  { key: 'grid', label: 'components.toolbar.grid', title: 'components.toolbar.gridtitle' },
-  { key: 'measures', label: 'components.toolbar.measures', title: 'components.toolbar.measurestitle' },
-];
 
 export default function Toolbar(props: ToolbarProps) {
   const t = useTranslator();
@@ -41,88 +31,72 @@ export default function Toolbar(props: ToolbarProps) {
         Gallery <em>Wall</em>
       </span>
 
-      <div className={styles.group}>
-        <Button
-          variant="ghost"
-          size="small"
-          onClick={props.onUndo}
-          disabled={!props.canUndo}
-          title={t('components.toolbar.undotitle')}
-        >
-          ↶ <span className={styles.optional}>{t('components.toolbar.undo')}</span>
-        </Button>
-        <Button
-          variant="ghost"
-          size="small"
-          onClick={props.onRedo}
-          disabled={!props.canRedo}
-          title={t('components.toolbar.redotitle')}
-        >
-          ↷ <span className={styles.optional}>{t('components.toolbar.redo')}</span>
-        </Button>
+      <div className={`${styles.group} ${styles.history}`}>
+        <Tooltip text={t('components.toolbar.undotitle')}>
+          <Button variant="ghost" size="small" onClick={props.onUndo} disabled={!props.canUndo}>
+            ↶ <span className={styles.optional}>{t('components.toolbar.undo')}</span>
+          </Button>
+        </Tooltip>
+        <Tooltip text={t('components.toolbar.redotitle')}>
+          <Button variant="ghost" size="small" onClick={props.onRedo} disabled={!props.canRedo}>
+            ↷ <span className={styles.optional}>{t('components.toolbar.redo')}</span>
+          </Button>
+        </Tooltip>
       </div>
 
-      <div className={styles.group}>
-        <Button
-          variant="ghost"
-          size="small"
-          aria-label={t('components.toolbar.zoomout')}
-          disabled={zoom <= MIN_ZOOM}
-          onClick={() => onZoom(Math.max(MIN_ZOOM, zoom / ZOOM_STEP))}
-        >
-          −
-        </Button>
-        <Button
-          variant="ghost"
-          size="small"
-          className={styles.zoom}
-          title={t('components.toolbar.zoomfit')}
-          onClick={() => onZoom(1)}
-        >
-          {Math.round(zoom * 100)}%
-        </Button>
-        <Button
-          variant="ghost"
-          size="small"
-          aria-label={t('components.toolbar.zoomin')}
-          disabled={zoom >= MAX_ZOOM}
-          onClick={() => onZoom(Math.min(MAX_ZOOM, zoom * ZOOM_STEP))}
-        >
-          +
-        </Button>
-      </div>
-
-      <div className={styles.group}>
-        {TOGGLES.map((toggle) => (
+      <div className={`${styles.group} ${styles.zoomControls}`}>
+        <Tooltip text={t('components.toolbar.zoomouttitle')}>
           <Button
-            key={toggle.key}
             variant="ghost"
             size="small"
-            title={t(toggle.title)}
-            aria-pressed={props.preferences[toggle.key]}
-            onClick={() => props.onToggle(toggle.key)}
+            aria-label={t('components.toolbar.zoomout')}
+            disabled={zoom <= MIN_ZOOM}
+            onClick={() => onZoom(Math.max(MIN_ZOOM, zoom / ZOOM_STEP))}
           >
-            {t(toggle.label)}
+            −
           </Button>
-        ))}
+        </Tooltip>
+        <Tooltip text={t('components.toolbar.zoomfit')}>
+          <Button variant="ghost" size="small" className={styles.zoom} onClick={() => onZoom(1)}>
+            {Math.round(zoom * 100)}%
+          </Button>
+        </Tooltip>
+        <Tooltip text={t('components.toolbar.zoomintitle')}>
+          <Button
+            variant="ghost"
+            size="small"
+            aria-label={t('components.toolbar.zoomin')}
+            disabled={zoom >= MAX_ZOOM}
+            onClick={() => onZoom(Math.min(MAX_ZOOM, zoom * ZOOM_STEP))}
+          >
+            +
+          </Button>
+        </Tooltip>
       </div>
 
-      <div className={styles.actions}>
-        <Button size="small" onClick={props.onWallSettings}>
-          {t('components.toolbar.wall')}
-        </Button>
-        <Button size="small" onClick={props.onExport} title={t('components.toolbar.exporttitle')}>
-          {t('components.toolbar.export')}
-        </Button>
-        <Button size="small" onClick={props.onDownloadImage} title={t('components.toolbar.downloadtitle')}>
-          {t('components.toolbar.download')}
-        </Button>
-        <Button size="small" variant="ghost" onClick={props.onRestart}>
-          {t('components.toolbar.restart')}
-        </Button>
-      </div>
+      <div className={styles.end}>
+        <div className={styles.actions}>
+          <Tooltip text={t('components.toolbar.exporttitle')}>
+            <Button size="small" onClick={props.onExport}>
+              {t('components.toolbar.export')}
+            </Button>
+          </Tooltip>
+          <Tooltip text={t('components.toolbar.downloadtitle')} align="end">
+            <Button size="small" onClick={props.onDownloadImage}>
+              {t('components.toolbar.download')}
+            </Button>
+          </Tooltip>
+        </div>
 
-      <LanguageSwitcher />
+        <div className={styles.session}>
+          <Tooltip text={t('components.toolbar.restarttitle')} align="end">
+            <Button size="small" variant="ghost" onClick={props.onRestart}>
+              {t('components.toolbar.restart')}
+            </Button>
+          </Tooltip>
+          <LanguageSwitcher />
+        </div>
+      </div>
     </header>
   );
 }

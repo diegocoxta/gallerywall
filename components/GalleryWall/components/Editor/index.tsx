@@ -15,6 +15,7 @@ import FrameInspector from './components/FrameInspector';
 import RestartDialog from './components/RestartDialog';
 import Stage from './components/Stage';
 import Toolbar from './components/Toolbar';
+import ViewPanel from './components/ViewPanel';
 import WallSettingsDialog from './components/WallSettingsDialog';
 import styles from './styles.module.css';
 
@@ -93,12 +94,9 @@ export default function Editor({ store, document }: EditorProps) {
         canUndo={store.canUndo}
         canRedo={store.canRedo}
         zoom={zoom}
-        preferences={preferences}
         onUndo={store.undo}
         onRedo={store.redo}
         onZoom={setZoom}
-        onToggle={toggle}
-        onWallSettings={() => setDialog('wall')}
         onExport={exportDocument}
         onDownloadImage={downloadImage}
         onRestart={() => setDialog('restart')}
@@ -115,6 +113,13 @@ export default function Editor({ store, document }: EditorProps) {
           ) : (
             <p className={styles.tip}>{t('components.editor.tip')}</p>
           )}
+          <hr className={styles.divider} />
+          <ViewPanel
+            wall={document.wall}
+            preferences={preferences}
+            onToggle={toggle}
+            onWallSettings={() => setDialog('wall')}
+          />
         </aside>
       </div>
 
