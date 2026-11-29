@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "splash": "node scripts/generate-splash.mjs",
     "start": "next start",
     "lint": "eslint",
     "stylelint": "stylelint \"**/*.css\"",
