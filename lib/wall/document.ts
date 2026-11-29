@@ -1,3 +1,5 @@
+import type { MessageKey, ParamsType } from '~/lib/i18n/translator';
+
 import { isHexColor } from './color';
 import { layoutError } from './geometry';
 import type { FrameType, ShapeType, WallDocumentType, WallType } from './types';
@@ -7,7 +9,7 @@ const MAX_SIZE = 10000;
 
 export const DEFAULT_WALL_COLOR = '#ffffff';
 
-type ParseResultType = { ok: true; document: WallDocumentType } | { ok: false; error: string };
+type ParseResultType = { ok: true; document: WallDocumentType } | { ok: false; error: MessageKey; params?: ParamsType };
 
 export function createDocument(wall: WallType): WallDocumentType {
   return { version: 1, wall, frames: [] };
@@ -30,20 +32,20 @@ function isShape(value: unknown): value is ShapeType {
 }
 
 export function parseDocument(input: unknown): ParseResultType {
-  if (!isRecord(input)) return { ok: false, error: 'O arquivo não é um JSON de Gallery Wall.' };
-  if (input.version !== 1) return { ok: false, error: 'Versão do arquivo não suportada.' };
+  if (!isRecord(input)) return { ok: false, error: 'errors.import.format' };
+  if (input.version !== 1) return { ok: false, error: 'errors.import.version' };
 
   const wall = input.wall;
   if (!isRecord(wall) || !isSize(wall.width) || !isSize(wall.height)) {
-    return { ok: false, error: 'As medidas da parede no arquivo são inválidas.' };
+    return { ok: false, error: 'errors.import.wall' };
   }
 
   const gap = wall.gap === undefined ? 0 : wall.gap;
   if (typeof gap !== 'number' || !Number.isFinite(gap) || gap < 0) {
-    return { ok: false, error: 'O espaçamento mínimo no arquivo é inválido.' };
+    return { ok: false, error: 'errors.import.gap' };
   }
 
-  if (!Array.isArray(input.frames)) return { ok: false, error: 'A lista de quadros no arquivo é inválida.' };
+  if (!Array.isArray(input.frames)) return { ok: false, error: 'errors.import.frames' };
 
   const ids = new Set<string>();
   const frames: FrameType[] = [];
@@ -58,9 +60,9 @@ export function parseDocument(input: unknown): ParseResultType {
       !isSize(frame.height) ||
       !isHexColor(frame.color)
     ) {
-      return { ok: false, error: `O quadro ${index + 1} do arquivo é inválido.` };
+      return { ok: false, error: 'errors.import.frame', params: { index: index + 1 } };
     }
-    if (ids.has(frame.id)) return { ok: false, error: 'O arquivo contém quadros com identificador repetido.' };
+    if (ids.has(frame.id)) return { ok: false, error: 'errors.import.duplicateid' };
     ids.add(frame.id);
     frames.push({
       id: frame.id,
@@ -85,7 +87,7 @@ export function parseDocument(input: unknown): ParseResultType {
   };
 
   if (layoutError(document.frames, document.wall)) {
-    return { ok: false, error: 'O arquivo contém quadros fora da parede ou sobrepostos.' };
+    return { ok: false, error: 'errors.import.layout' };
   }
 
   return { ok: true, document };

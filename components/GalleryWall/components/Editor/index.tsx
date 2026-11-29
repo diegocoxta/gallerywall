@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useState } from 'react';
 
+import { useTranslator } from '~/components/TranslationProvider';
 import { datedFilename, downloadBlob, downloadText } from '~/lib/download';
 import { serializeDocument } from '~/lib/wall/document';
 import { renderWallImage } from '~/lib/wall/image';
@@ -25,6 +26,7 @@ type EditorProps = {
 const FILE_PREFIX = 'gallery-wall';
 
 export default function Editor({ store, document }: EditorProps) {
+  const t = useTranslator();
   const { preferences, toggle } = usePreferences();
   const [zoom, setZoom] = useState(1);
   const [dialog, setDialog] = useState<'restart' | 'wall' | null>(null);
@@ -111,9 +113,7 @@ export default function Editor({ store, document }: EditorProps) {
           {selected ? (
             <FrameInspector key={selected.id} frame={selected} wall={document.wall} store={store} />
           ) : (
-            <p className={styles.tip}>
-              Clique em um quadro para editar. Arraste para mover; as setas ajustam 1 cm (Shift: 10 cm).
-            </p>
+            <p className={styles.tip}>{t('components.editor.tip')}</p>
           )}
         </aside>
       </div>

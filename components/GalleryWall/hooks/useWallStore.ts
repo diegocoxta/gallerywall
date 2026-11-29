@@ -2,6 +2,7 @@ import { useEffect, useReducer } from 'react';
 
 import { createDocument, loadStoredDocument, storeDocument } from '~/lib/wall/document';
 import { clampToWall, findFreeSpot, layoutError, MESSAGES, placementError, resolveMove } from '~/lib/wall/geometry';
+import type { MessageKey } from '~/lib/i18n/translator';
 import type { FrameSpecType, FrameType, PointType, WallDocumentType, WallType } from '~/lib/wall/types';
 import { createId } from '~/lib/id';
 
@@ -112,7 +113,7 @@ export default function useWallStore() {
     dispatch({ type: 'load', document: next });
   }
 
-  function addFrame(spec: FrameSpecType): string | null {
+  function addFrame(spec: FrameSpecType): MessageKey | null {
     if (!document) return null;
     const spot = findFreeSpot(spec, document.frames, document.wall);
     if (!spot) return MESSAGES.noSpace;
@@ -121,7 +122,7 @@ export default function useWallStore() {
     return null;
   }
 
-  function updateFrame(id: string, patch: Partial<Omit<FrameType, 'id'>>, mergeKey?: string): string | null {
+  function updateFrame(id: string, patch: Partial<Omit<FrameType, 'id'>>, mergeKey?: string): MessageKey | null {
     const frame = findFrame(id);
     if (!document || !frame) return null;
 
@@ -135,7 +136,7 @@ export default function useWallStore() {
     return null;
   }
 
-  function rotateFrame(id: string): string | null {
+  function rotateFrame(id: string): MessageKey | null {
     const frame = findFrame(id);
     if (!document || !frame) return null;
     const rotated = { ...frame, width: frame.height, height: frame.width };
@@ -147,7 +148,7 @@ export default function useWallStore() {
     });
   }
 
-  function duplicateFrame(id: string): string | null {
+  function duplicateFrame(id: string): MessageKey | null {
     const frame = findFrame(id);
     if (!document || !frame) return null;
     const origin = { x: frame.x + frame.width * 1.5, y: frame.y + frame.height / 2 };
@@ -191,10 +192,10 @@ export default function useWallStore() {
     dispatch({ type: 'settle', before });
   }
 
-  function updateWall(wall: WallType): string | null {
+  function updateWall(wall: WallType): MessageKey | null {
     if (!document) return null;
     const error = layoutError(document.frames, wall);
-    if (error) return `${error} Mova ou ajuste os quadros antes de alterar a parede.`;
+    if (error) return error;
     dispatch({ type: 'commit', document: { ...document, wall } });
     return null;
   }

@@ -1,8 +1,10 @@
+import TranslationProvider from '~/components/TranslationProvider';
+
 import Editor from './components/Editor';
 import Home from './components/Home';
 import useWallStore from './hooks/useWallStore';
 
-export default function GalleryWall() {
+function App() {
   const store = useWallStore();
 
   if (!store.document) {
@@ -10,4 +12,12 @@ export default function GalleryWall() {
   }
 
   return <Editor store={store} document={store.document} />;
+}
+
+export default function GalleryWall() {
+  return (
+    <TranslationProvider>
+      <App />
+    </TranslationProvider>
+  );
 }

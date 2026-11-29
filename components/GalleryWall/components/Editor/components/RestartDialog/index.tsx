@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import Button from '~/components/Button';
 import Dialog from '~/components/Dialog';
+import { RichText, useTranslator } from '~/components/TranslationProvider';
 
 import styles from './styles.module.css';
 
@@ -15,6 +16,7 @@ type RestartDialogProps = {
 };
 
 export default function RestartDialog({ open, onClose, onExport, onConfirm }: RestartDialogProps) {
+  const t = useTranslator();
   const [exported, setExported] = useState(false);
 
   function close() {
@@ -23,10 +25,15 @@ export default function RestartDialog({ open, onClose, onExport, onConfirm }: Re
   }
 
   return (
-    <Dialog open={open} title="Recomeçar do zero?" onClose={close}>
+    <Dialog open={open} title={t('components.restart.title')} onClose={close}>
       <p className={styles.text}>
-        Essa ação é <strong>irreversível</strong>: a parede atual e todos os quadros serão apagados deste navegador. Se
-        quiser restaurar depois, baixe o arquivo JSON antes e use a opção <em>Importar</em>.
+        <RichText
+          id="components.restart.text"
+          values={{
+            irreversible: <strong>{t('components.restart.irreversible')}</strong>,
+            import: <em>{t('components.home.import')}</em>,
+          }}
+        />
       </p>
       <Button
         onClick={() => {
@@ -34,11 +41,11 @@ export default function RestartDialog({ open, onClose, onExport, onConfirm }: Re
           setExported(true);
         }}
       >
-        {exported ? '✓ JSON baixado' : 'Baixar JSON da parede'}
+        {exported ? t('components.restart.exported') : t('components.restart.export')}
       </Button>
       <div className={styles.actions}>
         <Button variant="ghost" onClick={close}>
-          Cancelar
+          {t('components.restart.cancel')}
         </Button>
         <Button
           variant="danger"
@@ -47,7 +54,7 @@ export default function RestartDialog({ open, onClose, onExport, onConfirm }: Re
             onConfirm();
           }}
         >
-          {exported ? 'Apagar e recomeçar' : 'Apagar mesmo assim'}
+          {exported ? t('components.restart.confirmexported') : t('components.restart.confirm')}
         </Button>
       </div>
     </Dialog>

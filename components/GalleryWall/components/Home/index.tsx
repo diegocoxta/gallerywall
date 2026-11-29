@@ -3,6 +3,9 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 
 import Button from '~/components/Button';
+import LanguageSwitcher from '~/components/LanguageSwitcher';
+import { useTranslator } from '~/components/TranslationProvider';
+import type { MessageType } from '~/lib/i18n/translator';
 import { parseDocument } from '~/lib/wall/document';
 import type { WallDocumentType, WallType } from '~/lib/wall/types';
 import WallForm from '~/components/GalleryWall/components/WallForm';
@@ -15,8 +18,9 @@ type HomeProps = {
 };
 
 export default function Home({ onCreate, onImport }: HomeProps) {
+  const t = useTranslator();
   const [creating, setCreating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<MessageType | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
@@ -27,30 +31,31 @@ export default function Home({ onCreate, onImport }: HomeProps) {
     try {
       const result = parseDocument(JSON.parse(await file.text()));
       if (result.ok) onImport(result.document);
-      else setError(result.error);
+      else setError({ key: result.error, params: result.params });
     } catch (_error) {
-      setError('Não foi possível ler o arquivo. Use um JSON exportado pelo Gallery Wall.');
+      setError({ key: 'errors.import.unreadable' });
     }
   }
 
   return (
     <main className={styles.home}>
       <div className={styles.card}>
-        <div className={styles.preview} aria-hidden="true">
-          <span className={styles.tile} />
-          <span className={styles.tile} />
-          <span className={styles.tile} />
-          <span className={styles.tile} />
+        <div className={styles.header}>
+          <div className={styles.preview} aria-hidden="true">
+            <span className={styles.tile} />
+            <span className={styles.tile} />
+            <span className={styles.tile} />
+            <span className={styles.tile} />
+          </div>
+          <LanguageSwitcher />
         </div>
 
         <h1 className={styles.title}>Gallery Wall</h1>
-        <p className={styles.subtitle}>
-          Monte a composição de quadros da sua parede em escala, antes de furar. Tudo fica salvo neste navegador.
-        </p>
+        <p className={styles.subtitle}>{t('components.home.subtitle')}</p>
 
         {creating ? (
           <WallForm
-            submitLabel="Criar parede"
+            submitLabel={t('components.home.create')}
             onCancel={() => setCreating(false)}
             onSubmit={(wall) => {
               onCreate(wall);
@@ -60,15 +65,15 @@ export default function Home({ onCreate, onImport }: HomeProps) {
         ) : (
           <div className={styles.actions}>
             <Button variant="primary" onClick={() => setCreating(true)}>
-              Nova
+              {t('components.home.new')}
             </Button>
-            <Button onClick={() => inputRef.current?.click()}>Importar</Button>
+            <Button onClick={() => inputRef.current?.click()}>{t('components.home.import')}</Button>
           </div>
         )}
 
         {error && !creating && (
           <p className={styles.error} role="alert">
-            {error}
+            {t(error.key, error.params)}
           </p>
         )}
 

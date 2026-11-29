@@ -2,15 +2,9 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 
+import { useTranslator } from '~/components/TranslationProvider';
 import { luminance, readableTextColor } from '~/lib/wall/color';
-import {
-  alignmentGuides,
-  formatCm,
-  measureDistances,
-  resolveMove,
-  snapPosition,
-  type MeasureType,
-} from '~/lib/wall/geometry';
+import { alignmentGuides, measureDistances, resolveMove, snapPosition, type MeasureType } from '~/lib/wall/geometry';
 import type { FrameType, GuidesType, PointType, WallDocumentType } from '~/lib/wall/types';
 import type { PreferencesType } from '~/components/GalleryWall/hooks/usePreferences';
 import type { WallStoreType } from '~/components/GalleryWall/hooks/useWallStore';
@@ -50,6 +44,7 @@ function FrameShape({ frame, className }: { frame: FrameType; className?: string
 }
 
 function Measure({ measure, fontSize }: { measure: MeasureType; fontSize: number }) {
+  const t = useTranslator();
   const horizontal = measure.direction === 'left' || measure.direction === 'right';
   const tick = fontSize * 0.45;
   const midX = (measure.from.x + measure.to.x) / 2;
@@ -73,13 +68,14 @@ function Measure({ measure, fontSize }: { measure: MeasureType; fontSize: number
         dominantBaseline="central"
         textAnchor="middle"
       >
-        {formatCm(measure.value)}
+        {t.cm(measure.value)}
       </text>
     </g>
   );
 }
 
 export default function Stage({ store, document, zoom, preferences }: StageProps) {
+  const t = useTranslator();
   const viewportRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<DragType | null>(null);
@@ -168,7 +164,11 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
           viewBox={`0 0 ${wall.width} ${wall.height}`}
           onPointerDown={() => store.select(null)}
           role="img"
-          aria-label={`Parede de ${formatCm(wall.width)} por ${formatCm(wall.height)} com ${frames.length} quadros`}
+          aria-label={t('components.stage.wall', {
+            width: t.cm(wall.width),
+            height: t.cm(wall.height),
+            count: frames.length,
+          })}
         >
           <defs>
             <filter id="frame-shadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -191,7 +191,7 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
                 data-dragging={draggingId === frame.id || undefined}
                 tabIndex={0}
                 role="button"
-                aria-label={`Quadro de ${formatCm(frame.width)} por ${formatCm(frame.height)}`}
+                aria-label={t('components.stage.frame', { width: t.cm(frame.width), height: t.cm(frame.height) })}
                 aria-pressed={selected?.id === frame.id}
                 onFocus={() => store.select(frame.id)}
                 onPointerDown={(event) => handlePointerDown(event, frame)}
@@ -232,7 +232,7 @@ export default function Stage({ store, document, zoom, preferences }: StageProps
           ))}
         </svg>
         <p className={styles.caption}>
-          {formatCm(wall.width)} × {formatCm(wall.height)}
+          {t.cm(wall.width)} × {t.cm(wall.height)}
         </p>
       </div>
     </div>

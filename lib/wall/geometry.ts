@@ -1,13 +1,15 @@
+import type { MessageKey } from '~/lib/i18n/translator';
+
 import type { BoxType, FrameSpecType, FrameType, GuidesType, PointType, WallType } from './types';
 
 const EPSILON = 1e-6;
 const ELLIPSE_SEGMENTS = 48;
 
 export const MESSAGES = {
-  outside: 'O quadro sairia da parede.',
-  overlap: 'O quadro ficaria sobreposto a outro (ou mais próximo que o espaçamento mínimo).',
-  noSpace: 'Não há espaço livre na parede para um quadro desse tamanho.',
-};
+  outside: 'errors.frame.outside',
+  overlap: 'errors.frame.overlap',
+  noSpace: 'errors.frame.nospace',
+} satisfies Record<string, MessageKey>;
 
 function inflate<T extends BoxType>(box: T, amount: number): T {
   if (amount <= 0) return box;
@@ -95,7 +97,7 @@ export function isInsideWall(box: BoxType, wall: WallType) {
   );
 }
 
-export function placementError(frame: FrameType, frames: FrameType[], wall: WallType): string | null {
+export function placementError(frame: FrameType, frames: FrameType[], wall: WallType): MessageKey | null {
   if (!isInsideWall(frame, wall)) return MESSAGES.outside;
   if (frames.some((other) => other.id !== frame.id && framesOverlap(frame, other, wall.gap))) return MESSAGES.overlap;
   return null;
@@ -105,12 +107,11 @@ export function isValidPlacement(frame: FrameType, frames: FrameType[], wall: Wa
   return placementError(frame, frames, wall) === null;
 }
 
-export function layoutError(frames: FrameType[], wall: WallType): string | null {
+export function layoutError(frames: FrameType[], wall: WallType): MessageKey | null {
   for (let i = 0; i < frames.length; i++) {
-    if (!isInsideWall(frames[i], wall)) return 'Alguns quadros ficariam fora da parede.';
+    if (!isInsideWall(frames[i], wall)) return 'errors.wall.outside';
     for (let j = i + 1; j < frames.length; j++) {
-      if (framesOverlap(frames[i], frames[j], wall.gap))
-        return 'Alguns quadros ficariam sobrepostos ou próximos demais.';
+      if (framesOverlap(frames[i], frames[j], wall.gap)) return 'errors.wall.overlap';
     }
   }
   return null;
@@ -324,9 +325,4 @@ export function measureDistances(frame: FrameType, frames: FrameType[], wall: Wa
   ];
 
   return measures.filter((measure) => measure.value > 0.05);
-}
-
-export function formatCm(value: number) {
-  const rounded = Math.round(value * 10) / 10;
-  return `${rounded.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} cm`;
 }
