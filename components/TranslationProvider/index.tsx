@@ -16,9 +16,12 @@ export default function TranslationProvider({ children }: { children: ReactNode 
   const [locale, setLocaleState] = useState(detectLocale);
   const t = useMemo(() => createTranslator(locale), [locale]);
 
+  // The prerendered title and description are English, for crawlers; visitors get them in their own language.
   useEffect(() => {
     document.documentElement.lang = locale;
-  }, [locale]);
+    document.title = t('config.title');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('config.description'));
+  }, [locale, t]);
 
   // Only an explicit choice is stored, so a detected locale keeps following the browser.
   const value = useMemo(
