@@ -1,7 +1,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
   padding: 0;
   margin: 0;
@@ -10,52 +10,64 @@
 
 .label {
   padding: 0;
-  margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: 500;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
 .swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
+/* Portrait swatches read as tiny frames. */
 .swatch {
-  width: 26px;
+  width: 20px;
   height: 26px;
   padding: 0;
   cursor: pointer;
-  border: 1px solid rgb(0 0 0 / 15%);
-  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  border-radius: 1px;
+  transition: transform 120ms;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
 
   &[aria-pressed='true'] {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   &:focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
 .custom {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   height: 30px;
-  padding: 0 8px 0 4px;
+  padding: 0 10px 0 6px;
   cursor: pointer;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
 }
 
 .picker {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 20px;
   padding: 0;
   cursor: pointer;
   background: none;
@@ -66,18 +78,19 @@
   }
 
   &::-webkit-color-swatch {
-    border: 1px solid rgb(0 0 0 / 15%);
-    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+    border-radius: 1px;
   }
 
   &::-moz-color-swatch {
-    border: 1px solid rgb(0 0 0 / 15%);
-    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+    border-radius: 1px;
   }
 }
 
 .hex {
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
   color: var(--color-muted);
 }
