@@ -1,0 +1,13 @@
+.text {
+  color: var(--color-muted);
+
+  strong {
+    color: var(--color-text);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
