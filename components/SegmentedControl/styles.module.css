@@ -1,37 +1,47 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .label {
-  font-size: 12px;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
 .group {
   display: flex;
-  padding: 3px;
-  background: color-mix(in srgb, var(--color-text) 6%, transparent);
-  border-radius: 9px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
 }
 
 .option {
   flex: 1;
-  height: 30px;
+  height: 32px;
   padding: 0 10px;
   font-weight: 500;
   color: var(--color-muted);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 7px;
+  transition:
+    color 120ms,
+    background-color 120ms;
+
+  & + & {
+    border-left: 1px solid var(--color-border-strong);
+  }
+
+  &:hover {
+    color: var(--color-text);
+  }
 
   &[aria-checked='true'] {
-    color: var(--color-text);
-    background: var(--color-surface);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+    color: var(--color-background);
+    background: var(--color-text);
   }
 
   &:focus-visible {
