@@ -1,7 +1,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .row {
@@ -10,8 +10,10 @@
 }
 
 .error {
+  padding-left: 10px;
   font-size: 13px;
   color: var(--color-danger);
+  border-left: 2px solid var(--color-danger);
 }
 
 .actions {
