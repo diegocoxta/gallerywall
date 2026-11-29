@@ -42,7 +42,9 @@ lives in `localStorage` and moves between browsers through an exported JSON.
 - [`lib/wall/image.ts`](lib/wall/image.ts) — PNG export drawn on a canvas, positions only.
 - [`lib/appImage.tsx`](lib/appImage.tsx) — icons, iOS splash screens and the share image, all drawn with
   `next/og` from the fonts in `assets/fonts/` (`next/font` only ships WOFF2, which `next/og` can't read).
-  Images can't read CSS variables, so its `COLORS` must follow the tokens in `app/globals.css`. SEO metadata
+  Images can't read CSS variables, so its `COLORS` must follow the tokens in `app/globals.css`. The iOS splash
+  screens are committed PNGs in `public/splash/` (too slow to render in the Vercel build): after changing how they
+  look, run `yarn dev` and then `yarn splash`. SEO metadata
   (`app/layout.tsx`, JSON-LD in `app/page.tsx`) is English-only: it is prerendered before the locale is known.
 
 ## Conventions
