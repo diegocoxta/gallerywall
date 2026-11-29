@@ -1,16 +1,22 @@
 :root {
-  --color-text: #1f1e1c;
-  --color-muted: #6e6b66;
-  --color-background: #ecebe7;
-  --color-surface: #fff;
-  --color-border: #dcd9d3;
-  --color-accent: #2f5bea;
-  --color-accent-text: #fff;
-  --color-guide: #e0457b;
-  --color-danger: #c4302b;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 8px 24px rgb(0 0 0 / 6%);
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+
+  --color-text: #ede6d6;
+  --color-muted: #968d7d;
+  --color-background: #121010;
+  --color-surface: #1a1715;
+  --color-raised: #231f1c;
+  --color-border: #2f2a25;
+  --color-border-strong: #463f37;
+  --color-accent: #ffb547;
+  --color-accent-text: #121010;
+  --color-guide: #ff4d26;
+  --color-danger: #ff6a5c;
+  --radius: 3px;
+  --shadow-deep: 0 32px 80px -24px rgb(0 0 0 / 80%);
+  --font-sans: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), 'Iowan Old Style', georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SF Mono', monospace;
 }
 
 * {
@@ -44,6 +50,11 @@ h2,
 h3,
 p {
   margin: 0;
+}
+
+::selection {
+  color: var(--color-accent-text);
+  background: var(--color-accent);
 }
 
 /* Visually hidden, still read by assistive tech. */
